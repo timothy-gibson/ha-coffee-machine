@@ -10,6 +10,7 @@ CONF_SLEEP_TIMEOUT = "sleep_timeout"
 CONF_WAKE_OFF = "wake_off_seconds"
 CONF_MIN_HEATING = "min_heating_seconds"
 CONF_ACTIVITY_WINDOW = "activity_window_seconds"
+CONF_PHOTO = "photo"
 
 DEFAULT_NAME = "Coffee Machine"
 DEFAULT_THRESHOLD = 1.0  # in the units of the chosen sensor (A or W)

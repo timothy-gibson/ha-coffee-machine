@@ -12,7 +12,8 @@
           "sleep_timeout": "Sleep timeout",
           "wake_off_seconds": "Wake: time plug stays off",
           "min_heating_seconds": "Minimum heating time",
-          "activity_window_seconds": "Activity window"
+          "activity_window_seconds": "Activity window",
+          "photo": "Photo"
         },
         "data_description": {
           "power_entity": "Usually the plug's current (A) or power (W) sensor.",
@@ -20,7 +21,8 @@
           "sleep_timeout": "How long after its last heating or use the machine goes into standby by itself.",
           "wake_off_seconds": "When waking, the plug is switched off for this long and then back on.",
           "min_heating_seconds": "High current shorter than this is a burst (top-up or shot) rather than real heating. Only real heating wakes a sleeping machine.",
-          "activity_window_seconds": "Short bursts that start within this long of the previous heating or shot count as using the machine and restart the sleep timer. Isolated bursts are top-ups and are ignored. 0 disables."
+          "activity_window_seconds": "Short bursts that start within this long of the previous heating or shot count as using the machine and restart the sleep timer. Isolated bursts are top-ups and are ignored. 0 disables.",
+          "photo": "Optional. The address of a picture of your machine, for example /local/coffee/my-machine.png for a file in the www/coffee folder of your configuration. The dashboard card and the Tessera tile show it, and it becomes the picture of the Status sensor."
         }
       }
     },
@@ -39,13 +41,15 @@
           "sleep_timeout": "Sleep timeout",
           "wake_off_seconds": "Wake: time plug stays off",
           "min_heating_seconds": "Minimum heating time",
-          "activity_window_seconds": "Activity window"
+          "activity_window_seconds": "Activity window",
+          "photo": "Photo"
         },
         "data_description": {
           "threshold": "Readings at or above this (same units as the sensor) mean the heater is on.",
           "sleep_timeout": "Counted from when the heater stops; restarts whenever it heats again.",
           "min_heating_seconds": "High current shorter than this is a burst (top-up or shot) rather than real heating. Only real heating wakes a sleeping machine.",
-          "activity_window_seconds": "Short bursts that start within this long of the previous heating or shot count as using the machine and restart the sleep timer. Isolated bursts are top-ups and are ignored. 0 disables."
+          "activity_window_seconds": "Short bursts that start within this long of the previous heating or shot count as using the machine and restart the sleep timer. Isolated bursts are top-ups and are ignored. 0 disables.",
+          "photo": "Optional. The address of a picture of your machine, for example /local/coffee/my-machine.png for a file in the www/coffee folder of your configuration. The dashboard card and the Tessera tile show it, and it becomes the picture of the Status sensor."
         }
       }
     }

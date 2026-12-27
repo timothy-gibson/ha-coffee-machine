@@ -5,7 +5,7 @@
  * type: custom:coffee-machine-card
  * entity: sensor.coffee_machine_status   # required
  * name: Silvia                           # optional
- * image: /local/coffee/my-machine.png    # optional (put the file in config/www/coffee/)
+ * image: /local/coffee/my-machine.png    # optional, replaces the integration's Photo on this card
  * show_power: true                       # optional, show the plug on/off button
  */
 
@@ -190,7 +190,8 @@ class CoffeeMachineCard extends HTMLElement {
     const state = st && STATES[st.state] ? st.state : "unavailable";
     this._root.className = `root ${state}`;
 
-    const img = this._config.image || FALLBACK_IMAGE;
+    // The integration's Photo setting is the Status sensor's picture; the card's own image wins.
+    const img = this._config.image || st?.attributes?.entity_picture || FALLBACK_IMAGE;
     if (this._img.getAttribute("src") !== img) this._img.setAttribute("src", img);
 
     this._name.textContent =
@@ -269,12 +270,12 @@ const EDITOR_SCHEMA = [
 const EDITOR_LABELS = {
   entity: "Coffee machine (Status entity)",
   name: "Name (optional)",
-  image: "Image URL (optional)",
+  image: "Different photo for this card (optional)",
   show_power: "Show power (on/off) button",
 };
 
 const EDITOR_HELP = {
-  image: "Put your photo in config/www/coffee/ and use /local/coffee/your-photo.png. A transparent PNG looks best.",
+  image: "Leave empty to use the Photo from the Coffee Machine integration's settings.",
 };
 
 class CoffeeMachineCardEditor extends HTMLElement {

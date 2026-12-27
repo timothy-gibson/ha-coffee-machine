@@ -14,6 +14,7 @@ from homeassistant.helpers import selector
 from .const import (
     CONF_ACTIVITY_WINDOW,
     CONF_MIN_HEATING,
+    CONF_PHOTO,
     CONF_POWER,
     CONF_SLEEP_TIMEOUT,
     CONF_SWITCH,
@@ -71,6 +72,10 @@ def _settings_schema(defaults: dict[str, Any]) -> dict:
             CONF_ACTIVITY_WINDOW,
             default=defaults.get(CONF_ACTIVITY_WINDOW, DEFAULT_ACTIVITY_WINDOW),
         ): _number(0, 600, 5, "s"),
+        # A suggested value rather than a default, so the field can be emptied.
+        vol.Optional(
+            CONF_PHOTO, description={"suggested_value": defaults.get(CONF_PHOTO)}
+        ): selector.TextSelector(),
     }
 
 
