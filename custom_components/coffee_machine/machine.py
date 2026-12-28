@@ -27,6 +27,7 @@ from homeassistant.util import dt as dt_util
 from .const import (
     CONF_ACTIVITY_WINDOW,
     CONF_MIN_HEATING,
+    CONF_PHOTO,
     CONF_POWER,
     CONF_SLEEP_TIMEOUT,
     CONF_SWITCH,
@@ -85,6 +86,7 @@ class CoffeeMachine:
         self.sleep_timeout = timedelta(
             minutes=float(cfg.get(CONF_SLEEP_TIMEOUT, DEFAULT_SLEEP_TIMEOUT))
         )
+        self.photo: str | None = (cfg.get(CONF_PHOTO) or "").strip() or None
         self.wake_off_seconds = float(cfg.get(CONF_WAKE_OFF, DEFAULT_WAKE_OFF))
         self.min_heating = timedelta(
             seconds=float(cfg.get(CONF_MIN_HEATING, DEFAULT_MIN_HEATING))

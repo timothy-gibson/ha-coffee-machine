@@ -14,6 +14,7 @@ from homeassistant.helpers import selector
 from .const import (
     CONF_ACTIVITY_WINDOW,
     CONF_MIN_HEATING,
+    CONF_PHOTO,
     CONF_POWER,
     CONF_SLEEP_TIMEOUT,
     CONF_SWITCH,
@@ -27,6 +28,61 @@ from .const import (
     DEFAULT_WAKE_OFF,
     DOMAIN,
 )
+
+# An uploaded picture, as the media selector names it and as Home Assistant serves it.
+UPLOAD_MEDIA = "media-source://image_upload/"
+UPLOAD_URL = "/api/image/serve/"
+
+
+def _photo_selector() -> selector.Selector:
+    """An upload field, or a text field for the address where Home Assistant has no upload field yet."""
+    try:
+        return selector.MediaSelector({"accept": ["image/*"], "image_upload": True})
+    except vol.Invalid:  # before Home Assistant 2026.10
+        return selector.TextSelector()
+
+
+def _photo_to_url(photo: Any) -> str | None:
+    """The address to keep for what the photo field holds. Raises ValueError for media that was not uploaded."""
+    if isinstance(photo, dict):
+        media_id = photo.get("media_content_id", "")
+        if not media_id:
+            return None
+        image_id = media_id.removeprefix(UPLOAD_MEDIA)
+        if image_id == media_id or not image_id or "/" in image_id:
+            raise ValueError("not an uploaded picture")
+        return f"{UPLOAD_URL}{image_id}/original"
+    return (photo or "").strip() or None
+
+
+def _url_to_photo(url: Any, field: selector.Selector) -> Any:
+    """What the photo field shows for the kept address."""
+    if not isinstance(url, str) or isinstance(field, selector.TextSelector):
+        return url
+    if not url.startswith(UPLOAD_URL):
+        return None
+    image_id = url.removeprefix(UPLOAD_URL).split("/")[0]
+    return {
+        "media_content_id": f"{UPLOAD_MEDIA}{image_id}",
+        "media_content_type": "image/png",
+        "metadata": {
+            "title": "Photo",
+            "thumbnail": f"{UPLOAD_URL}{image_id}/256x256",
+            "media_class": "image",
+        },
+    }
+
+
+def _clean(user_input: dict[str, Any]) -> tuple[dict[str, Any], dict[str, str]]:
+    """The settings to keep, and the errors to show."""
+    settings = dict(user_input)
+    try:
+        photo = _photo_to_url(settings.pop(CONF_PHOTO, None))
+    except ValueError:
+        return user_input, {CONF_PHOTO: "photo_not_uploaded"}
+    if photo:
+        settings[CONF_PHOTO] = photo
+    return settings, {}
 
 
 def _number(minimum: float, maximum: float, step: float, unit: str | None = None):
@@ -44,6 +100,7 @@ def _number(minimum: float, maximum: float, step: float, unit: str | None = None
 
 
 def _settings_schema(defaults: dict[str, Any]) -> dict:
+    photo_field = _photo_selector()
     return {
         vol.Required(CONF_SWITCH, default=defaults.get(CONF_SWITCH, vol.UNDEFINED)): (
             selector.EntitySelector(
@@ -71,6 +128,13 @@ def _settings_schema(defaults: dict[str, Any]) -> dict:
             CONF_ACTIVITY_WINDOW,
             default=defaults.get(CONF_ACTIVITY_WINDOW, DEFAULT_ACTIVITY_WINDOW),
         ): _number(0, 600, 5, "s"),
+        # A suggested value rather than a default, so the field can be emptied.
+        vol.Optional(
+            CONF_PHOTO,
+            description={
+                "suggested_value": _url_to_photo(defaults.get(CONF_PHOTO), photo_field)
+            },
+        ): photo_field,
     }
 
 
@@ -80,16 +144,23 @@ class CoffeeMachineConfigFlow(ConfigFlow, domain=DOMAIN):
     VERSION = 1
 
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        errors: dict[str, str] = {}
         if user_input is not None:
             await self.async_set_unique_id(user_input[CONF_SWITCH])
             self._abort_if_unique_id_configured()
-            name = user_input.pop(CONF_NAME)
-            return self.async_create_entry(title=name, data={}, options=user_input)
+            settings, errors = _clean(user_input)
+            if not errors:
+                name = settings.pop(CONF_NAME)
+                return self.async_create_entry(title=name, data={}, options=settings)
 
+        current = user_input or {}
         schema = vol.Schema(
-            {vol.Required(CONF_NAME, default=DEFAULT_NAME): str, **_settings_schema({})}
+            {
+                vol.Required(CONF_NAME, default=current.get(CONF_NAME, DEFAULT_NAME)): str,
+                **_settings_schema(current),
+            }
         )
-        return self.async_show_form(step_id="user", data_schema=schema)
+        return self.async_show_form(step_id="user", data_schema=schema, errors=errors)
 
     @staticmethod
     @callback
@@ -101,10 +172,15 @@ class CoffeeMachineOptionsFlow(OptionsFlow):
     """Change plug, sensor, threshold and timeouts after setup."""
 
     async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        errors: dict[str, str] = {}
         if user_input is not None:
-            return self.async_create_entry(data=user_input)
+            settings, errors = _clean(user_input)
+            if not errors:
+                return self.async_create_entry(data=settings)
 
-        current = {**self.config_entry.data, **self.config_entry.options}
+        current = user_input or {**self.config_entry.data, **self.config_entry.options}
         return self.async_show_form(
-            step_id="init", data_schema=vol.Schema(_settings_schema(current))
+            step_id="init",
+            data_schema=vol.Schema(_settings_schema(current)),
+            errors=errors,
         )

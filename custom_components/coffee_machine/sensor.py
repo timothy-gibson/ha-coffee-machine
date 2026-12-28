@@ -49,6 +49,11 @@ class CoffeeStatusSensor(CoffeeMachineEntity, SensorEntity):
         return STATE_ICONS.get(self.machine.state, "mdi:coffee-maker")
 
     @property
+    def entity_picture(self) -> str | None:
+        """The photo from the settings; without one the state's icon is shown."""
+        return self.machine.photo
+
+    @property
     def extra_state_attributes(self) -> dict[str, Any]:
         m = self.machine
         return {
