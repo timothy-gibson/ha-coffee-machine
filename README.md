@@ -57,7 +57,7 @@ You can change everything later using the integration's **Configure** button.
 | **Wake: time plug stays off** | How long the plug is switched off during a wake. | 3 s |
 | **Minimum heating time** | High current shorter than this is a *burst*, not real heating. Only real heating wakes a sleeping machine. | 90 s |
 | **Activity window** | A burst that starts within this long of the previous heating or burst counts as you using the machine (a shot, steaming, the reheat after it) and restarts the countdown. Isolated bursts are top-ups and are ignored. 0 turns this off. | 2 min |
-| **Photo** | Optional. Upload a picture of your machine (PNG, JPEG or GIF). The dashboard card and the [Tessera tile](tessera/coffee_machine) show it, and Home Assistant shows it in place of the Status sensor's icon. Before Home Assistant 2026.10 this is a text field for the picture's address. | |
+| **Photo** | Optional. Upload a picture of your machine (PNG, JPEG or GIF). The dashboard card and the [Tessera tile](https://github.com/timothy-gibson/tessera-coffee-machine) show it, and Home Assistant shows it in place of the Status sensor's icon. Before Home Assistant 2026.10 this is a text field for the picture's address. | |
 
 ## Entities
 
@@ -96,7 +96,7 @@ The current graph in the screenshots is a standard **History graph** card of the
 
 ## Tessera touchscreen tile
 
-If you have a touchscreen running [Tessera](https://github.com/MaxGramser/homeassistant_espscreen), [`tessera/coffee_machine`](tessera/coffee_machine) is a plugin that shows your machine as a tile, with the countdown and keys to wake it and switch it off. Its [README](tessera/coffee_machine/README.md) explains how to install it.
+If you have a touchscreen running [Tessera](https://github.com/MaxGramser/homeassistant_espscreen), the [Coffee machine plugin for Tessera](https://github.com/timothy-gibson/tessera-coffee-machine) shows your machine as a tile, with the countdown and keys to wake it and switch it off. It has its own repository, which explains how to install it.
 
 ## How the state is worked out
 
