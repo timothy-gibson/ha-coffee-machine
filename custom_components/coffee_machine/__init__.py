@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from hashlib import sha256
 from pathlib import Path
 
 from homeassistant.components.frontend import add_extra_js_url
@@ -29,9 +30,12 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> None | bool:
         await hass.http.async_register_static_paths(
             [StaticPathConfig(CARD_URL, str(card_path), False)]
         )
-        # The version comes from manifest.json; it busts the browser cache on upgrade.
+        # The version comes from manifest.json. The hash gives every changed card a new
+        # address, so browsers don't keep an old copy when the version stays the same.
         integration = await async_get_integration(hass, DOMAIN)
-        add_extra_js_url(hass, f"{CARD_URL}?v={integration.version}")
+        card = await hass.async_add_executor_job(card_path.read_bytes)
+        card_hash = sha256(card).hexdigest()[:8]
+        add_extra_js_url(hass, f"{CARD_URL}?v={integration.version}-{card_hash}")
     return True
 
 
