@@ -57,7 +57,7 @@ You can change everything later using the integration's **Configure** button.
 | **Wake: time plug stays off** | How long the plug is switched off during a wake. | 3 s |
 | **Minimum heating time** | High current shorter than this is a *burst*, not real heating. Only real heating wakes a sleeping machine. | 90 s |
 | **Activity window** | A burst that starts within this long of the previous heating or burst counts as you using the machine (a shot, steaming, the reheat after it) and restarts the countdown. Isolated bursts are top-ups and are ignored. 0 turns this off. | 2 min |
-| **Photo** | Optional. The address of a picture of your machine, such as `/local/coffee/my-machine.png`. The dashboard card and the [Tessera tile](tessera/coffee_machine) show it, and Home Assistant shows it in place of the Status sensor's icon. | |
+| **Photo** | Optional. Upload a picture of your machine (PNG, JPEG or GIF). The dashboard card and the [Tessera tile](tessera/coffee_machine) show it, and Home Assistant shows it in place of the Status sensor's icon. Before Home Assistant 2026.10 this is a text field for the picture's address. | |
 
 ## Entities
 
@@ -85,7 +85,7 @@ image: /local/coffee/other.png        # optional, replaces the integration's Pho
 show_power: true                      # optional
 ```
 
-To use your own photo, put it in `config/www/coffee/`, where it's served at `/local/coffee/...`, and enter that address as **Photo** in the integration's **Configure**. A cut-out PNG with a transparent background looks best. Set `image` only if one card should show a different picture.
+To use your own photo, upload it as **Photo** in the integration's **Configure**. A cut-out PNG with a transparent background looks best. Set `image` only if one card should show a different picture, such as a file in `config/www/coffee/`, which is served at `/local/coffee/...`.
 
 - The photo is grey when the machine is off or asleep, glows orange while heating and green when ready.
 - While the machine is ready, a bar counts down to sleep.

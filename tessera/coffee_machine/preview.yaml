@@ -1,0 +1,70 @@
+# What tools/preview.py shows (docs/PREVIEW.md): the states of the Coffee Machine integration, with its attributes.
+tiles:
+  - tile: machine
+    name: Lelit MaraX
+    entity: sensor.ready_status
+    options: { wake: button.coffee_machine_wake, power: switch.coffee_machine_power }
+    sizes: [2x2, full, 1x1, 2x1, 1x2, 3x2]
+  - tile: machine
+    name: Lelit MaraX
+    entity: sensor.heating_status
+    options: { wake: button.coffee_machine_wake, power: switch.coffee_machine_power }
+    sizes: [2x2, 1x1]
+  - tile: machine
+    name: Lelit MaraX
+    entity: sensor.sleeping_status
+    options: { wake: button.coffee_machine_wake, power: switch.coffee_machine_power }
+    sizes: [2x2, 2x1, 1x1]
+  - tile: machine
+    name: Lelit MaraX
+    entity: sensor.off_status
+    options: { wake: button.coffee_machine_wake, power: switch.off_power }
+    sizes: [2x1, 1x1]
+  # Without a photo: the drawn machine
+  - tile: machine
+    name: Espresso
+    entity: sensor.drawn_status
+    options: { wake: button.coffee_machine_wake, power: switch.coffee_machine_power }
+    sizes: [2x2, 1x1, 2x1]
+  - tile: machine
+    name: Espresso
+    entity: sensor.waking_status
+    options: { wake: button.coffee_machine_wake, power: switch.coffee_machine_power }
+    sizes: [2x1]
+  - tile: machine
+    name: Espresso
+    entity: sensor.away_status
+    options: { wake: button.coffee_machine_wake, power: switch.coffee_machine_power }
+    sizes: [1x1]
+
+cards:
+  - { card: detail, entity: sensor.ready_status }
+
+states:
+  sensor.ready_status:
+    state: ready
+    attributes: { friendly_name: Coffee Machine Status, sleep_timeout_minutes: 30, ready_since: "{now-19m}", sleep_at: "{now+11m}", entity_picture: /local/coffee/machine.png }
+  sensor.heating_status:
+    state: heating
+    attributes: { friendly_name: Coffee Machine Status, sleep_timeout_minutes: 30, heating_since: "{now-4m}", entity_picture: /local/coffee/machine.png }
+  sensor.sleeping_status:
+    state: sleeping
+    attributes: { friendly_name: Coffee Machine Status, sleep_timeout_minutes: 30, entity_picture: /local/coffee/machine.png }
+  sensor.off_status:
+    state: "off"
+    attributes: { friendly_name: Coffee Machine Status, sleep_timeout_minutes: 30, entity_picture: /local/coffee/machine.png }
+  sensor.drawn_status:
+    state: ready
+    attributes: { friendly_name: Coffee Machine Status, sleep_timeout_minutes: 30, ready_since: "{now-10m}", sleep_at: "{now+20m}" }
+  sensor.waking_status:
+    state: waking
+    attributes: { friendly_name: Coffee Machine Status, sleep_timeout_minutes: 30 }
+  sensor.away_status:
+    state: unavailable
+    attributes: { friendly_name: Coffee Machine Status }
+  button.coffee_machine_wake: { state: unknown }
+  switch.coffee_machine_power: { state: "on" }
+  switch.off_power: { state: "off" }
+
+pictures:
+  "/local/coffee/machine.png": preview/machine.png

@@ -3,7 +3,7 @@
   "name": "Coffee Machine",
   "codeowners": ["@timothy-gibson"],
   "config_flow": true,
-  "dependencies": ["http", "frontend"],
+  "dependencies": ["http", "frontend", "image_upload"],
   "documentation": "https://github.com/timothy-gibson/ha-coffee-machine",
   "integration_type": "device",
   "iot_class": "calculated",
